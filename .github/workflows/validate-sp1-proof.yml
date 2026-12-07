@@ -7,7 +7,7 @@ permissions:
 jobs:
   prove-and-verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 150
     env:
       SP1_PROVER: cpu
       CARGO_BUILD_JOBS: 3
@@ -51,7 +51,24 @@ jobs:
         shell: bash
         run: |
           mkdir -p example/binaries example/json
-          CARGO_HOME="$HOME/.cargo/" just init
+          cargo build --locked --release -p example-script
+          available_kib=$(df -k --output=avail "$RUNNER_TEMP" | tail -1)
+          if (( available_kib >= 11534336 )); then
+            swap_gib=8
+          elif (( available_kib >= 7340032 )); then
+            swap_gib=4
+          else
+            echo "::error::Insufficient scratch disk for swap and proof artifacts"
+            exit 1
+          fi
+          swapfile="$RUNNER_TEMP/sp1-proof.swap"
+          sudo fallocate -l "${swap_gib}G" "$swapfile"
+          sudo chmod 600 "$swapfile"
+          sudo mkswap "$swapfile"
+          sudo swapon "$swapfile"
+          trap 'sudo swapoff "$swapfile" && sudo rm -f "$swapfile"' EXIT
+          free -m
+          CARGO_HOME="$HOME/.cargo/" /usr/bin/time -v just init
           python - <<'PY'
           import json, struct
           from pathlib import Path
