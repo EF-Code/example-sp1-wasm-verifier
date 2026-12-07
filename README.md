@@ -24,6 +24,8 @@ The `sp1-verifier` crate supports verifying proofs from either of the last two s
 
 Use the [Just](https://github.com/casey/just) recipes in the `justfile`. Run `just init` to generate and verify the compressed SP1 STARK proof. This default path does not generate or verify a BN254 Groth16 or Plonk wrapper. Run `just init-all` to also exercise the two compatibility modes.
 
+The prover and verifier both use SP1 6.10.0. For local proving, install the matching [Succinct Rust toolchain](https://github.com/succinctlabs/rust/releases/tag/succinct-1.96.0-64bit-v3). Generate fresh proof fixtures after updating SP1; do not reuse artifacts from older releases.
+
 The compressed proof is verified off-chain in this demo. It is not interchangeable with a Groth16 or Plonk proof sent to an on-chain verifier, and using it here does not establish a post-quantum security level for SP1.
 
 To manually perform these tasks, follow the instructions below.

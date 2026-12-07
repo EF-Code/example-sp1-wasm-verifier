@@ -3,7 +3,7 @@ members = ["verifier", "uniffi-verifier", "example/fibonacci-program", "example/
 resolver = "2"
 
 [workspace.dependencies]
-sp1-verifier = { version = "=6.10.0", default-features = false }
+sp1-verifier = { version = "=6.10.0", default-features = false, features = ["full"] }
 sp1-sdk = { version = "=6.10.0" }
 sp1-zkvm = { version = "=6.10.0" }
 sp1-build = { version = "=6.10.0" }
