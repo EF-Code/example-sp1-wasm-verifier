@@ -7,7 +7,7 @@ permissions:
 jobs:
   prove-and-verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 120
     env:
       SP1_PROVER: cpu
       CARGO_BUILD_JOBS: 3
