@@ -4,18 +4,20 @@ default:
 
 # Build wasm bindings for the verifier (dev mode)
 build-wasm-dev:
-    cd verifier && ${CARGO_HOME:-$HOME/.cargo/}bin/wasm-pack build --target nodejs --dev
+    cd verifier && "${CARGO_HOME:-$HOME/.cargo}/bin/wasm-pack" build --target nodejs --dev
 
 # Build wasm bindings for the verifier (release mode)
 build-wasm-release:
-    cd verifier && ${CARGO_HOME:-$HOME/.cargo/}bin/wasm-pack build --target nodejs --release
+    cd verifier && "${CARGO_HOME:-$HOME/.cargo}/bin/wasm-pack" build --target nodejs --release
 
 # From an existing proof artifact, generate a JSON representation for a given proof mode (compressed/groth16/plonk).
 gen-proof-json mode:
+    mkdir -p example/json
     cd example/script && RUST_LOG=info cargo run --release -- --mode {{mode}}
 
 # Generate a proof artifact and its JSON representation for a given proof mode (compressed/groth16/plonk).
 gen-proof-fresh mode:
+    mkdir -p example/binaries example/json
     cd example/script && RUST_LOG=info cargo run --release -- --mode {{mode}} --prove
 
 # From existing proof artifacts, generate JSON representations.
